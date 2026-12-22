@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Themes\Rozier\Services;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Pimple\Container;
 use Pimple\ServiceProviderInterface;
 use RZ\Roadiz\Core\Kernel;
@@ -29,6 +30,7 @@ use Themes\Rozier\Forms\NodeTreeType;
 use Themes\Rozier\Forms\NodeType;
 use Themes\Rozier\Forms\TranstypeType;
 use Themes\Rozier\Serialization\DocumentThumbnailSerializeSubscriber;
+use Themes\Rozier\TwigExtension\RozierExtension;
 
 final class RozierServiceProvider implements ServiceProviderInterface
 {
@@ -81,6 +83,11 @@ final class RozierServiceProvider implements ServiceProviderInterface
         $container->extend('serializer.subscribers', function (array $subscribers, $c) {
             $subscribers[] = new DocumentThumbnailSerializeSubscriber($c['document.url_generator']);
             return $subscribers;
+        });
+
+        $container->extend('twig.extensions', function (ArrayCollection $extensions) {
+            $extensions->add(new RozierExtension());
+            return $extensions;
         });
 
         $container->extend('dispatcher', function (EventDispatcher $dispatcher, Container $c) {

@@ -1,4 +1,5 @@
 import $ from 'jquery'
+import { escape } from 'lodash'
 
 /**
  * Import
@@ -99,7 +100,7 @@ export default class Import {
                 $row.addClass('uk-badge-danger')
 
                 if (data.responseJSON && data.responseJSON.error) {
-                    $row.parent().parent().after('<tr><td class="uk-alert uk-alert-danger" colspan="3">' + data.responseJSON.error + '</td></tr>')
+                    $row.parent().parent().after('<tr><td class="uk-alert uk-alert-danger" colspan="3">' + escape(data.responseJSON.error) + '</td></tr>')
                 }
             },
             complete: () => {

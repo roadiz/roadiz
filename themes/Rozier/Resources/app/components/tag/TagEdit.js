@@ -1,4 +1,5 @@
 import $ from 'jquery'
+import { escape } from 'lodash'
 import {
     toType
 } from '../../utils/plugins'
@@ -116,7 +117,7 @@ export default class TagEdit {
                 let $field = $('.form-col-' + classKey)
                 if ($field.length) {
                     $field.addClass('form-errored')
-                    $field.append('<p class="error-message uk-alert uk-alert-danger"><i class="uk-icon uk-icon-warning"></i> ' + errorMessage + '</p>')
+                    $field.append('<p class="error-message uk-alert uk-alert-danger"><i class="uk-icon uk-icon-warning"></i> ' + escape(errorMessage) + '</p>')
                 }
             }
         }

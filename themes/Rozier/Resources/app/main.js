@@ -36,9 +36,11 @@ import 'jquery-ui/ui/widgets/autocomplete'
 
 import $ from 'jquery'
 import Rozier from './Rozier'
+import { plainTextUikit } from './utils/plainTextUikit'
 
 window.CodeMirror = CodeMirror
 window.UIkit = UIkit
+plainTextUikit(window.UIkit)
 /*
  * ============================================================================
  * Rozier entry point

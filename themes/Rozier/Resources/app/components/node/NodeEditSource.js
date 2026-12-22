@@ -1,4 +1,5 @@
 import $ from 'jquery'
+import { escape } from 'lodash'
 import {
     toType
 } from '../../utils/plugins'
@@ -78,7 +79,7 @@ export default class NodeEditSource {
                     if (fieldGroup.id === 'default') {
                         $formSwitcherNav.append('<li class="switcher-nav-item"><a href="#"><i class="uk-icon-star"></i></a></li>')
                     } else {
-                        $formSwitcherNav.append('<li class="switcher-nav-item"><a href="#">' + fieldGroup.name + '</a></li>')
+                        $formSwitcherNav.append('<li class="switcher-nav-item"><a href="#">' + escape(fieldGroup.name) + '</a></li>')
                     }
                     let $group = $formSwitcher.find('#' + groupId)
 
@@ -115,9 +116,9 @@ export default class NodeEditSource {
                 let $barLabel = $input.find('.uk-navbar-brand.label')
 
                 if ($label.length) {
-                    $label.append('<span class="field-dev-name">' + input.getAttribute('data-dev-name') + '</span>')
+                    $label.append('<span class="field-dev-name">' + escape(input.getAttribute('data-dev-name')) + '</span>')
                 } else if ($barLabel.length) {
-                    $barLabel.append('<span class="field-dev-name">' + input.getAttribute('data-dev-name') + '</span>')
+                    $barLabel.append('<span class="field-dev-name">' + escape(input.getAttribute('data-dev-name')) + '</span>')
                 }
             }
         }
@@ -245,7 +246,7 @@ export default class NodeEditSource {
                 let $field = $('.form-col-' + classKey)
                 if ($field.length) {
                     $field.addClass('form-errored')
-                    $field.append('<p class="error-message uk-alert uk-alert-danger"><i class="uk-icon uk-icon-warning"></i> ' + errorMessage + '</p>')
+                    $field.append('<p class="error-message uk-alert uk-alert-danger"><i class="uk-icon uk-icon-warning"></i> ' + escape(errorMessage) + '</p>')
                 }
             }
         }

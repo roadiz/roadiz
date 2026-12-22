@@ -35,7 +35,7 @@
                         <i class="{{ icon }}"></i>
                     </li>
                     <li class="uk-navbar-brand label">
-                        {{ label|trans }}
+                        <span v-pre>{{ label|trans }} </span>
                         {% if isSortable == 'false' %}
                         <span class="uk-text-muted">
                             {% trans %}drawer.sortable-not-enable{% endtrans %}
