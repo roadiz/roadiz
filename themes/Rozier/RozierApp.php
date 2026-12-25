@@ -29,6 +29,7 @@
  */
 namespace Themes\Rozier;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Pimple\Container;
 use RZ\Roadiz\CMS\Controllers\BackendController;
 use RZ\Roadiz\Console\Tools\Requirements;
@@ -39,6 +40,7 @@ use RZ\Roadiz\Core\Entities\Tag;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGenerator;
+use Themes\Rozier\TwigExtension\RozierExtension;
 use Themes\Rozier\Widgets\FolderTreeWidget;
 use Themes\Rozier\Widgets\NodeTreeWidget;
 use Themes\Rozier\Widgets\TagTreeWidget;
@@ -78,7 +80,7 @@ class RozierApp extends BackendController
         $this->assignation['head']['siteTitle'] = $this->get('settingsBag')->get('site_name') . ' backstage';
         $this->assignation['head']['mapsStyle'] = $this->get('settingsBag')->get('maps_style');
         $this->assignation['head']['mapsLocation'] = $this->get('settingsBag')->get('maps_default_location') ? $this->get('settingsBag')->get('maps_default_location') : null;
-        $this->assignation['head']['mainColor'] = $this->get('settingsBag')->get('main_color');
+        $this->assignation['head']['mainColor'] = RozierExtension::getCssColor($this->get('settingsBag')->get('main_color'));
         $this->assignation['head']['googleClientId'] = $this->get('settingsBag')->get('google_client_id', "");
         $this->assignation['head']['themeName'] = static::$themeName;
         $this->assignation['head']['ajaxToken'] = $this->get('csrfTokenManager')->getToken(static::AJAX_TOKEN_INTENTION);
@@ -148,7 +150,7 @@ class RozierApp extends BackendController
      */
     public function cssAction(Request $request)
     {
-        $this->assignation['mainColor'] = $this->get('settingsBag')->get('main_color');
+        $this->assignation['mainColor'] = RozierExtension::getCssColor($this->get('settingsBag')->get('main_color'));
         $this->assignation['nodeTypes'] = $this->get('em')->getRepository(NodeType::class)->findBy([]);
         $this->assignation['tags'] = $this->get('em')->getRepository(Tag::class)->findBy([
                 'color' => ['!=', '#000000'],
@@ -169,6 +171,11 @@ class RozierApp extends BackendController
     public static function setupDependencyInjection(Container $container)
     {
         parent::setupDependencyInjection($container);
+
+        $container->extend('twig.extensions', function (ArrayCollection $extensions) {
+            $extensions->add(new RozierExtension());
+            return $extensions;
+        });
 
         $container->extend('backoffice.entries', function (array $entries, $c) {
             /** @var UrlGenerator $urlGenerator */

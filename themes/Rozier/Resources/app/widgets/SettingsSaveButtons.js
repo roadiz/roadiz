@@ -1,4 +1,5 @@
 import $ from 'jquery'
+import { escape } from 'lodash'
 
 /**
  * Settings save buttons
@@ -66,7 +67,7 @@ export default class SettingsSaveButtons {
                 if (data.responseJSON && data.responseJSON.errors && data.responseJSON.errors.value) {
                     for (let key in data.responseJSON.errors.value) {
                         $form.addClass('uk-has-errors')
-                        $form.append('<span class="uk-alert uk-alert-danger">' + data.responseJSON.errors.value[key] + '</span>')
+                        $form.append('<span class="uk-alert uk-alert-danger">' + escape(data.responseJSON.errors.value[key]) + '</span>')
                     }
                 }
             })

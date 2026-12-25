@@ -29,6 +29,7 @@
  */
 
 import $ from 'jquery'
+import { escape } from 'lodash'
 import LeafletGeotagField from './LeafletGeotagField'
 import { LatLng, LatLngBounds } from 'leaflet'
 import GeoCodingService from '../services/GeoCodingService'
@@ -95,7 +96,7 @@ export default class MultiLeafletGeotagField extends LeafletGeotagField {
             '<div class="uk-navbar-content uk-navbar-flip">',
             '<div class="geotag-widget-quick-creation uk-button-group">',
             '<input class="rz-geotag-address" id="' + fieldAddressId + '" type="text" value="" />',
-            '<a id="' + resetButtonId + '" class="uk-button uk-button-content uk-button-table-delete rz-geotag-reset" title="' + window.Rozier.messages.geotag.resetMarker + '" data-uk-tooltip="{animation:true}"><i class="uk-icon-rz-trash-o"></i></a>',
+            '<a id="' + resetButtonId + '" class="uk-button uk-button-content uk-button-table-delete rz-geotag-reset" title="' + escape(window.Rozier.messages.geotag.resetMarker) + '" data-uk-tooltip="{animation:true}"><i class="uk-icon-rz-trash-o"></i></a>',
             '</div>',
             '</div>',
             '</nav>',
@@ -159,9 +160,9 @@ export default class MultiLeafletGeotagField extends LeafletGeotagField {
                 $selector.append([
                     '<li>',
                     '<span class="multi-geotag-marker-name">',
-                    geocode.name ? geocode.name : ('#' + i),
+                    geocode.name ? escape(geocode.name) : ('#' + i),
                     '</span>',
-                    '<a class="button rz-multi-geotag-center" data-geocode-id="' + i + '" data-geocode="' + JSON.stringify(geocode) + '"><i class="uk-icon-rz-marker"></i></a>',
+                    '<a class="button rz-multi-geotag-center" data-geocode-id="' + i + '" data-geocode="' + escape(JSON.stringify(geocode)) + '"><i class="uk-icon-rz-marker"></i></a>',
                     '<a class="button rz-multi-geotag-remove" data-geocode-id="' + i + '"><i class="uk-icon-rz-trash-o"></i></a>',
                     '</li>'
                 ].join(''))
