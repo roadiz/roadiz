@@ -1,3 +1,10 @@
+## [v1.5.45](https://github.com/roadiz/roadiz/compare/v1.5.44...v1.5.45) (2026-12-25)
+
+
+### Bug Fixes
+
+* Show messages and tooltips as plain text ([5dd338e](https://github.com/roadiz/roadiz/commit/5dd338e5705ebd5a6b0c572ec30f589208386926))
+
 ## [v1.5.44](https://github.com/roadiz/roadiz/compare/v1.5.43...v1.5.44) (2023-04-11)
 
 
