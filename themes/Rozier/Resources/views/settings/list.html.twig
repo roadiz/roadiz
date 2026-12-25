@@ -45,7 +45,7 @@
                     <tr class="setting-row">
                         <td>
                             <a href="{{ path('settingsEditPage', { settingId: setting.setting.getId }) }}">
-                                {{- setting.setting.name|trans|inlineMarkdown -}}
+                                {{- setting.setting.name|trans|safeInlineMarkdown -}}
                             </a>
                         </td>
                         <td class="mobile-hidden">
