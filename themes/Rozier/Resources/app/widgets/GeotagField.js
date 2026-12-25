@@ -1,4 +1,5 @@
 import $ from 'jquery'
+import { escape } from 'lodash'
 
 export default class GeotagField {
     constructor () {
@@ -76,7 +77,7 @@ export default class GeotagField {
             '<div class="uk-navbar-content uk-navbar-flip">',
             '<div class="geotag-widget-quick-creation uk-button-group">',
             '<input class="rz-geotag-address" id="' + fieldAddressId + '" type="text" value="" />',
-            '<a id="' + resetButtonId + '" class="uk-button uk-button-content uk-button-table-delete rz-geotag-reset" title="' + window.Rozier.messages.geotag.resetMarker + '" data-uk-tooltip="{animation:true}"><i class="uk-icon-rz-trash-o"></i></a>',
+            '<a id="' + resetButtonId + '" class="uk-button uk-button-content uk-button-table-delete rz-geotag-reset" title="' + escape(window.Rozier.messages.geotag.resetMarker) + '" data-uk-tooltip="{animation:true}"><i class="uk-icon-rz-trash-o"></i></a>',
             '</div>',
             '</div>',
             '</nav>'

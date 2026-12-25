@@ -37,9 +37,11 @@ import $ from 'jquery'
 import Rozier from './Rozier'
 import GeotagField from './widgets/GeotagField'
 import MultiGeotagField from './widgets/MultiGeotagField'
+import { plainTextUikit } from './utils/plainTextUikit'
 
 window.CodeMirror = CodeMirror
 window.UIkit = UIkit
+plainTextUikit(window.UIkit)
 
 // eslint-disable-next-line
 window.initializeGeotagFields = () => {

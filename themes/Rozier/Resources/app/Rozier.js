@@ -27,6 +27,7 @@
  */
 
 import $ from 'jquery'
+import { escape } from 'lodash'
 import Lazyload from './Lazyload'
 import EntriesPanel from './components/panels/EntriesPanel'
 import VueApp from './App'
@@ -408,9 +409,9 @@ export default class Rozier {
                             data.data.length > 0) {
                             $results.empty()
                             for (let i in data.data) {
-                                $results.append('<li><a href="' + data.data[i].url +
-                                    '" style="border-left-color:' + data.data[i].typeColor + '"><span class="title">' + data.data[i].title +
-                                    '</span> <span class="type">' + data.data[i].typeName +
+                                $results.append('<li><a href="' + escape(data.data[i].url) +
+                                    '" style="border-left-color:' + escape(data.data[i].typeColor) + '"><span class="title">' + escape(data.data[i].title) +
+                                    '</span> <span class="type">' + escape(data.data[i].typeName) +
                                     '</span></a></li>')
                             }
                         } else {

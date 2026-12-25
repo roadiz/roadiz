@@ -35,7 +35,7 @@
                         <i class="{{ icon }}"></i>
                     </li>
                     <li class="uk-navbar-brand label">
-                        {{ label|trans }}
+                        <span v-pre>{{ label|trans }} </span>
                         {% if attr['data-universal'] %}
                         <i data-uk-tooltip="{animation:true}"
                            title="{% trans %}universal{% endtrans %}"
