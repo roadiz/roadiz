@@ -134,7 +134,7 @@ export default class MarkdownEditor {
                     this.$countMaxLimitText.length &&
                     this.$count.length) {
                     this.$countCurrent[0].innerHTML = stripTags(this.editor.getValue()).length
-                    this.$countMaxLimitText[0].innerHTML = this.textarea.getAttribute('data-max-length')
+                    this.$countMaxLimitText[0].textContent = this.textarea.getAttribute('data-max-length')
                     this.$count[0].style.display = 'block'
                 }
             }

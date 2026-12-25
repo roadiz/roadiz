@@ -123,8 +123,9 @@ export default class DocumentUploader {
             new Dropzone(this.options.selector, Dropzone.options.uploadDropzoneDocument)
 
             let $dropzone = $(this.options.selector)
-            $dropzone.append(`<div class="dz-default dz-message"><span>${this.options.dictDefaultMessage}</span></div>`)
+            $dropzone.append('<div class="dz-default dz-message"><span></span></div>')
             let $dzMessage = $dropzone.find('.dz-message')
+            $dzMessage.find('span').text(this.options.dictDefaultMessage)
             $dzMessage.append(`
             <div class="circles-icons">
                 <div class="circle circle-1"></div>
