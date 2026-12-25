@@ -16,7 +16,7 @@
     <div id="search-button" class="mobile-button"><i class="uk-icon-search"></i></div>
     {% include '@Rozier/widgets/nodesSourcesSearch.html.twig' %}
     <div id="tree-button" class="mobile-button"><i class="uk-icon-rz-node-tree"></i></div>
-    <div id="tree-wrapper">
+    <div id="tree-wrapper" v-pre>
         {# Only display tabs if there are more than 1 available tree #}
         {% if tabCount > 1 %}
         <ul id="tree-menu" class="uk-tab" data-uk-tab="{connect:'#tree-container', swiping: false}">
